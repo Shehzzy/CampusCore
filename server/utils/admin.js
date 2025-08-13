@@ -1,15 +1,15 @@
 const mongoose = require('mongoose')
-const staffModel = require('../Models/StaffModel')
+const staff = require("../Models/staff");
 
 const adminCreate = async () => {
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@gmail.com'
   const adminPassw = process.env.ADMIN_PASS || 'admin1234'
 
-  const findAdmin = await staffModel.findOne({ Email: adminEmail });
+  const findAdmin = await staff.findOne({ Email: adminEmail });
 
 
   if (!findAdmin) {
-    const adminCreation = await staffModel.create({
+    const adminCreation = await staff.create({
       FullName: 'Super User',
       Email: adminEmail,
       Password: adminPassw,
